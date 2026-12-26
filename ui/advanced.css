@@ -1,0 +1,40 @@
+#rail .logo{font-size:21px;letter-spacing:0}
+#rail .brand{padding-left:24px}
+#rail .mark{width:36px;height:36px}
+.homeView .quickflows small{font-size:12px}
+.top .version{color:#566d91}
+.railname,.fast small,.lineTxt small{color:#63748f}
+@media(min-width:760px) and (max-height:820px){.worklayout .field{margin:12px 0}.worklayout .divider{margin:14px 0}.config .shield{margin-bottom:12px}}
+.advice{margin:16px 0 0}
+.advanced{margin-top:14px;border-radius:9px;background:#f5f8fe;padding:10px 12px}
+.advanced summary,.sequence summary{cursor:pointer;color:#4d6396;font-size:13px}
+.advanced summary{display:flex;align-items:center;gap:8px}
+.advanced summary::-webkit-details-marker{display:none}
+.advanced summary .ic:last-child{margin-left:auto}
+.advanced[open] summary{color:var(--blue);margin-bottom:13px}
+.advanced[open] summary .ic:last-child{transform:rotate(180deg)}
+.advanced .field{margin:11px 0}.advanced .field span,.advanced .checkrow{font-size:13px}
+.advanced .checkrow{margin:10px 0}
+.advanced .btnlink{color:var(--blue);font-size:12.5px;margin-top:4px}
+.advanced .small{font-size:12px}
+.config:has(.advanced[open]){position:static}
+.ocrbar{margin-top:12px;gap:7px}.ocrbar button{font-size:12px!important;min-height:28px!important;padding:3px 10px!important}
+.sided{display:grid;grid-template-columns:minmax(155px,1fr) 1fr;gap:20px;align-items:center;margin:15px 0 12px;background:#f7f9fe;border-radius:11px;padding:14px 22px}
+.sheetMock{font-family:'SimSun',serif;border-radius:3px;background:#fffefa;border:1px solid #e3e5ea;box-shadow:0 2px 6px #22304f09;padding:10px 13px;font-size:13px}
+.sheetMock p,.ocrtext p{font-size:13px;line-height:1.8}.sheetMock header,.sheetMock footer{color:#768aa6;font-size:12px;padding:1px 0}.sheetMock footer{text-align:center;margin-top:10px}.sheetMock b{display:block;margin:11px 0 6px}.sheetMock.masked header,.sheetMock.masked footer{text-decoration:line-through;background:#e1e5ed}.sheetMock mark,.ocrtext mark{background:#ffe59c;color:var(--ink)}
+.ocrtext small{display:block;margin-bottom:6px}.ocrtext .pill{margin-top:7px}
+.stationery{position:relative;overflow:hidden;background:white;padding:27px 14px 15px}
+.stationery header{position:absolute;inset:0 0 auto;background:#3663c7;padding:5px 12px;color:#fff}
+.stationery.mesh{background:repeating-linear-gradient(45deg,#f1f3f8,#f1f3f8 2px,#fff 2px,#fff 10px)}
+.stationery em{position:absolute;left:14%;top:39%;font-size:23px;font-style:normal;color:#ce6565;opacity:.25;transform:rotate(-25deg);z-index:0}.stationery.frontLayer em{opacity:.75}
+.stationery.frontLayer{box-shadow:0 0 0 2px #99b6ff}
+.paperRow{padding:14px 2px 3px;display:flex;overflow:auto;gap:12px}.pageBlock{min-width:104px;width:108px;flex:none;text-align:center}
+.pageBlock small{font-size:12px;display:block;line-height:1.6}
+.pageMock{background:linear-gradient(#dceaff 0 32%,#fff 32%);border:1px solid #d4deef;width:62px;height:78px;border-radius:4px;text-align:left;padding:4px 6px;margin:0 auto 6px}
+.pageMock.p1{background:linear-gradient(#e5f6f0 0 32%,#fff 32%)}.pageMock.p2{background:linear-gradient(#ffeddf 0 32%,#fff 32%)}
+.pageMock b{display:block;font:600 13px 'Segoe UI';color:#516483;margin-bottom:16px}.pageMock i{height:2px;display:block;width:90%;margin:6px 2px;background:#dce4f1}.pageMock i:last-child{width:53%}
+.engineList article{display:flex;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}.engineList article p{font-size:13px;margin-top:4px}.engineList article:last-child{border:none;padding-bottom:0}.engineList article button{font-size:13px;color:var(--blue)}
+.sequence{padding:10px 13px;border-radius:9px;background:var(--soft)}
+.sequence ol{padding-left:20px;margin-top:6px;font-size:13px;overflow-wrap:anywhere}
+@media(max-width:1130px){.sided{gap:12px;padding:12px}.sheetMock{padding:10px}.stationery{padding-top:24px}}
+@media(max-width:560px){.sided{grid-template-columns:1fr}.ocrbar{gap:5px}.ocrbar button{padding:3px 7px!important}}

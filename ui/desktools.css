@@ -1,0 +1,23 @@
+.tree4{display:grid;grid-template-columns:26% 1fr;gap:17px}.tree4>div:first-child{display:flex;flex-direction:column;gap:8px}.tree4 p{font-size:13px;line-height:1.7;color:#516584;margin:0}.tree4 textarea{resize:none;min-height:185px;flex:1;font:15px/1.75 "Microsoft YaHei";border:1px solid #cad8ea;border-radius:9px;padding:12px;white-space:pre;overflow:auto}
+#mapFrame{height:53vh;background:#eef3fa;display:grid;place-items:center;min-width:0;padding:15px;border-radius:12px}#mapFrame #inkCanvas{max-height:49vh;max-width:100%;cursor:default;margin:auto}#mapFrame{grid-template-columns:minmax(0,1fr)}.d4Intro{gap:15px;margin-bottom:19px}
+.d4Fmt,.d4Tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:5px 0 20px}
+.d4Tiles button,.d4Fmt label{display:grid;padding:15px 17px;gap:8px;border:1px solid #d6e0ec;border-radius:13px;color:#1c3453;text-align:left;font-size:15px;background:#fff}
+.d4Tiles .ic{color:#316bda;margin-bottom:5px}
+.d4Tiles button:hover,.d4Fmt label:has(input:checked),.d4Pens .sel{color:#1e5bcd;background:#eef5ff;border-color:#8fb3f6}
+.d4Tiles small,.d4Fmt small{font-size:12px;color:#657894;line-height:1.6}
+.d4Fmt label{cursor:pointer;display:block;font-weight:600}
+.d4Fmt small{display:block;margin-top:8px;font-weight:400}
+.d4Path{border-top:1px solid #dde6f2;padding:14px 0;margin-top:20px}.d4Path b{font-size:14px}
+#d4VoiceLabel[hidden]{display:none}
+dialog.inkModal{width:min(1150px,95vw);max-height:96vh}
+.inkModal .popbody{padding-top:10px;padding-bottom:5px}
+.d4Tools{margin-bottom:12px;gap:8px}.d4Tools .flex{gap:7px}
+#inkStage{height:min(55vh,635px);background:#e9eef5;overflow:auto;display:flex;border-radius:10px;padding:4px}
+#inkCanvas{touch-action:none;display:block;flex-shrink:0;cursor:crosshair;margin:auto;box-shadow:0 1px 5px #aec1d655}
+#inkInfo,#inkScale,#d4Out{font-size:13px;color:#587093}#inkInfo{margin:10px 0}#inkScale{min-width:40px;text-align:center}#inkColor{cursor:pointer;width:34px;height:30px;padding:1px;background:white;border:1px solid #dee4ed;border-radius:6px}
+#inkSize{width:78px}#inkInfo{max-width:80%}.inkModal #d4Out{max-width:26%}
+.dCalcKeys{gap:5px;flex-wrap:wrap;margin:12px 0}.dCalcKeys button,.converter4 select,.converter4 input{color:#284364;padding:8px 10px;background:#f1f5fc;border-radius:8px;font-size:14px;border:1px solid #e5ebf5}
+.dCalcKeys button:hover{background:#dae8fe;color:#215bd6}
+.dResult{background:#f5f9ff;padding:12px 14px;border-radius:12px;font-size:20px;color:#154dbe;margin-top:10px;overflow-wrap:anywhere}
+.converter4{display:grid;grid-template-columns:1fr 1.1fr 1fr 21px 1fr;align-items:center;gap:6px;margin-top:10px}.converter4 *{min-width:0}
+#dCalc4 h3{margin-top:20px}

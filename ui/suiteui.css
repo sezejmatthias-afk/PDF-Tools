@@ -1,0 +1,12 @@
+.oriSearch{margin:12px 0 0;gap:18px}
+dialog.suiteBox{width:min(820px,94vw);max-height:90vh}
+.suiteBox .popbody{padding-top:14px;overflow:hidden}
+.originTop{gap:12px}.originTop .find{width:235px;margin:0;height:40px;background:#f6f8fb}
+.oriIntro,.originHelp{color:#526686;font-size:13px;margin:13px 0;line-height:1.7}
+#sourceTotal{float:right;color:#2561d5;font-weight:600}
+#sourceRows{overflow-y:auto;max-height:min(56vh,570px);border:1px solid #dae3ef;border-radius:14px;scrollbar-gutter:stable}
+.oriLine{display:grid;align-items:center;grid-template-columns:37% 7% minmax(0,1fr) 18px;gap:6px;text-align:left;padding:11px 18px;border-bottom:1px solid #ecf0f6;width:100%;min-height:60px;color:#21324d;font-size:14px}
+.oriLine:hover,.oriLine:focus-visible{background:#f0f6ff}.oriLine>.ic{color:#8a9fbd}
+.oriLine .oriWarn{color:#966018}
+.originHelp{background:#fff8e9;border:1px solid #f5e2b5;color:#8e560e;border-radius:10px;padding:9px 13px;gap:9px}
+.param .artPick{max-width:100%;white-space:normal;overflow-wrap:anywhere;justify-content:flex-start}

@@ -1,0 +1,34 @@
+.quickHead{margin-bottom:19px}.quickHead h1 small{display:inline-block;margin-left:8px;color:var(--gray)}
+.toolFilter5,.historyTools5{gap:12px;margin:0 0 23px}.toolFilter5 .tabs,.historyTools5 .tabs{margin:0}
+.inlineSearch5{gap:9px;background:white;border:1px solid #dce3ef;border-radius:10px;color:var(--gray);padding:8px 12px;width:clamp(228px,24vw,315px)}
+.inlineSearch5 input{border:0;outline:none;min-width:0;width:100%;background:transparent;color:var(--ink)}
+.inlineSearch5:focus-within{border-color:#84a5fd;box-shadow:0 0 0 3px #e6eeff}
+#toolList5 .tool{transition:border-color .14s,box-shadow .14s}
+#toolList5 .tool:hover{box-shadow:0 3px 11px #214fa40b;border-color:#bbcef7}
+#toolList5 .toolMain{padding:15px 15px 14px;display:flex;flex-direction:column;gap:10px}
+#toolList5 .toolMain>.flex{margin-top:0;gap:10px;min-height:36px}
+#toolList5 .toolMain p{margin-top:0;min-height:0;line-height:1.55;text-wrap:pretty}
+#toolList5 .pair5 .toolMain{padding-bottom:8px;height:auto}
+.multi5,.editStack5>div{gap:5px}
+.multi5{padding:0 13px 13px;flex-wrap:wrap}
+.multi5 button,.combo5,.subTools5 button{display:inline-flex;align-items:center;gap:6px;line-height:1.5;background:#f0f5ff;color:#275ac2;font-size:13px;border-radius:7px;padding:5px 9px}
+.editStack5{display:flex;align-items:center;flex-wrap:wrap;gap:12px 23px;padding:14px 45px 14px 15px;margin:0 0 14px;background:linear-gradient(105deg,#fff,#fbfcff)}
+.eTitle5{gap:12px;text-align:left}.eTitle5 b{font-size:16px}.eTitle5 small{display:block;font-size:13px;color:var(--gray);margin-top:2px}
+.combo5{background:#edf3ff;padding:7px 10px}
+.multi5 button:hover,.combo5:hover,.subTools5 button:hover{color:#1848bb;background:#dce9ff}
+.subTools5{margin:-10px 0 18px;gap:7px}.subTools5 button{padding:7px 12px;background:white;color:var(--text);border:1px solid var(--line)}
+.subTools5 .chosen,.subTools5 .chosen:hover{background:var(--pale);color:var(--blue2);border-color:#bdcffb;font-weight:600}
+.doRow5{position:sticky;bottom:0;z-index:3;background:white;padding:11px 0 12px;margin-bottom:-12px}
+.doRow5 .resultHint{margin:0 0 10px;padding:9px 12px;max-height:99px;overflow:auto}
+.quickPreview5{background:#f2f5fa;overflow:hidden;border:1px solid #e7edf5;border-radius:10px;margin-top:14px}
+.quickImg5{display:flex;justify-content:center;align-items:center;width:100%;padding:14px;cursor:zoom-in}
+.quickImg5 img{height:clamp(146px,29vh,338px);max-width:100%;object-fit:contain;filter:drop-shadow(0 2px 4px #102e6124)}
+.quickPreview5>.between{background:#fff;border-top:1px solid #e7edf5;padding:5px 12px 5px 8px;color:var(--gray);font-size:13px}
+.quickPreview5 .btnlink{font-size:13px}
+#resumeDraft{gap:10px;flex-wrap:wrap}#resumeDraft>span{margin-right:auto}
+@media(max-width:1140px){.herotext .btn,.herotext .example.btn{padding:9px 12px}.herotext .flex{gap:8px}.multi5 button,.combo5{font-size:13px}.multi5{padding:0 9px 12px}.editStack5{gap:12px}.editStack5 .eTitle5{flex-grow:1}}
+@media(max-width:850px){.toolFilter5,.historyTools5{gap:10px}.inlineSearch5{width:100%}.editStack5{padding-right:44px}.herotext .flex{flex-wrap:wrap}.subTools5 button{padding:6px 9px}.quickImg5 img{height:20vh}.hero .art{max-width:31%}}
+@media(max-width:640px){.hero .art{display:none}}
+
+#toolList5 .pair5 .toolMain b{color:var(--ink)}.deskTabs5{margin:0 0 16px}.deskTabs5+.d4Tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:580px){.deskTabs5+.d4Tiles{grid-template-columns:1fr}}

@@ -1,0 +1,53 @@
+# Keep local documents, models and runtime state out of source control.
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/setup.cmd
+!/build.py
+!/requirements.txt
+!/smoke_test.py
+!/使用说明.md
+!/功能对照.md
+!/功能与验证.md
+!/96项实测报告.html
+!/ui/
+/ui/*
+!/ui/*.js
+!/ui/*.css
+!/ui/desktop.html
+!/ui/manual.html
+!/程序/
+/程序/*
+!/程序/*.py
+!/程序/*.pyw
+!/程序/launcher.cs
+!/程序/app.ico
+!/程序/Lucide-LICENSE.txt
+!/程序/catalog.json
+!/程序/guide.json
+!/教程配图/
+!/Codex Skill/
+/Codex Skill/*
+!/Codex Skill/pdf-tools/
+/Codex Skill/pdf-tools/*
+!/Codex Skill/pdf-tools/SKILL.md
+!/Codex Skill/pdf-tools/scripts/
+!/Codex Skill/pdf-tools/agents/
+/Codex Skill/pdf-tools/scripts/*
+!/Codex Skill/pdf-tools/scripts/pdf_tools.py
+/Codex Skill/pdf-tools/agents/*
+!/Codex Skill/pdf-tools/agents/openai.yaml
+__pycache__/
+*.py[cod]
+.env*
+*.exe
+*.dll
+*.bin
+*.onnx
+*.safetensors
+*.traineddata
+*.pem
+*.key
+*.lnk
+*.log

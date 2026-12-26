@@ -1,0 +1,113 @@
+.outside{margin-top:14px;font-size:13px;color:var(--gray)}
+.outside summary{text-align:center;cursor:pointer}
+.editFirst{margin:16px 0 0}.editFirst p{margin-top:6px;color:var(--gray);font-size:12px;text-align:center}
+body.inDesk{overflow:hidden}
+#desk{position:fixed;z-index:150;inset:0;display:flex;flex-direction:column;background:#fff;--mist:#edf1f8;--edge:#dce3ed;color:var(--ink)}
+#desk h2{font-size:16px;font-weight:650}
+.deskhead{flex:none;padding:10px 18px;height:65px;border-bottom:1px solid var(--edge)}
+.deskhead>.flex:first-child{flex:1;gap:15px}
+.deskhead .lineTxt{max-width:50vw}.deskhead .lineTxt b{font-size:15px;font-weight:640}
+.deskhead small{display:block;color:var(--gray);font-size:12px}
+.deskdivider{height:20px;border-right:1px solid var(--edge)}
+#deskActions{gap:6px;flex:none}
+#deskActions [data-v="save"]{margin-left:7px}
+#editTools{display:flex;align-items:center;justify-content:safe center;gap:clamp(2px,.45vw,9px);padding:8px 14px 9px;flex:none;overflow-x:auto;background:#fff;border-bottom:1px solid var(--edge)}
+#editTools .btn{flex:none;font-size:13px;border:0;box-shadow:none;min-height:36px;gap:6px;padding:6px clamp(9px,.9vw,18px)}
+#editTools .ic{color:#42618c}
+#desk .chosen,#editTools .btn.chosen .ic{background:#e7efff;color:#1d53d5}
+.edArea{display:grid;grid-template-columns:124px minmax(0,1fr) clamp(263px,22vw,315px);flex:1;min-height:0}
+#edPages{border-right:1px solid var(--edge);background:#fafbfd;display:flex;flex-direction:column;min-height:0}
+.edCaption{text-align:center;color:var(--gray);font-size:13px;padding:15px 0 5px}
+#thumbs{min-height:0;overflow-y:auto;padding:10px 8px}
+#thumbs button{display:block;position:relative;color:var(--gray);font-size:12px;margin:0 auto 15px;width:90px}
+#thumbs button>div{background:#fff;box-shadow:0 1px 5px #1c33451a;border:2px solid transparent;border-radius:5px;overflow:hidden;width:84px;height:105px;display:grid;place-items:center;margin:auto}
+#thumbs button img{width:100%;height:100%;object-fit:contain;max-height:101px}
+#thumbs button span{display:inline-block;margin-top:5px}
+#thumbs .current>div,#thumbs button:hover>div{border-color:var(--blue)}#thumbs .current{font-weight:700;color:var(--blue)}
+#thumbs .marked:after{content:"";position:absolute;right:3px;top:-3px;width:9px;height:9px;border-radius:100%;background:#0eaa85;border:2px solid white}
+#edMiddle{display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--mist)}
+#edStage{display:flex;min-width:0;min-height:0;flex:1;overflow:auto;padding:20px 23px;overscroll-behavior:contain}
+#sheet{position:relative;flex:none;margin:auto;background:white;box-shadow:0 3px 14px #17295324;user-select:none}
+#sheetBase,#edLayers{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:none}
+#edLayers{cursor:crosshair;overflow:hidden}
+#edLayers:is([data-mode=select],[data-mode=toc],[data-mode=image],[data-mode=signature]){cursor:default}
+#edLayers[data-mode=text]{cursor:text}
+#edLayers[data-mode=pen] .edObj:not(.sel),#edLayers[data-mode=highlight] .edObj:not(.sel),#edLayers[data-mode=redact] .edObj:not(.sel){pointer-events:none}
+.edObj{position:absolute;line-height:1.35;cursor:move;color:var(--cl);font-family:"Microsoft YaHei",sans-serif}
+.edObj>div{overflow:hidden;white-space:pre;width:100%;height:100%}.edObj>*:not(.handle){pointer-events:none}
+.edObj img{width:100%;height:100%;object-fit:contain;display:block}
+.kind-highlight{background:color-mix(in srgb,var(--cl) 37%,transparent)}
+.kind-pen svg{display:block;overflow:visible}.kind-rect{border:var(--pt) solid var(--cl)}
+.kind-redact{background:#000}.kind-crop{border:1px dashed #1b63c7;box-shadow:0 0 0 4000px #17284673}
+.kind-check,.kind-field,.kind-fill{border:1px solid #588ad5;background:#eff5ffed;color:#172948}
+.kind-check>div,.kind-field>div,.kind-fill>div{display:flex;align-items:center;padding-left:2px}.kind-check>div{justify-content:center;padding:0}.kind-fill{cursor:pointer}
+.edObj:hover,.edObj.sel{outline:1.7px solid #3371ea;outline-offset:2px}
+.edObj.sel{z-index:5}
+#edLayers:not([data-mode=select]) .edObj.kind-crop:not(.sel){pointer-events:none}
+#edLayers[data-mode=pen] .edObj.sel {pointer-events:none}
+#edLayers[data-mode=pen] .handle {display:none}
+#mainnav [data-v=editpdf] .ic{color:#3568dc}
+.edObj .handle{position:absolute;width:12px;height:12px;background:white;border-radius:4px;border:2px solid #3371ea;right:-7px;bottom:-7px;cursor:nwse-resize}
+.edFoot{min-height:49px;color:#425370;justify-content:center;background:#f9fbfe;border-top:1px solid var(--edge);font-size:13px}
+.edFoot input{width:53px;padding:4px 2px 4px 6px;text-align:center}
+.edFoot button#edScale{min-width:47px}
+#inspector,#paperForm{min-height:0;overflow:auto;padding:19px 18px;border-left:1px solid var(--edge)}
+.edDesc{font-size:13px;line-height:1.8;color:var(--gray);margin:8px 0 14px}
+.edStart{display:grid;grid-template-columns:1fr 1fr;gap:8px}.edStart .btn{padding:7px}
+.edField{display:block;min-width:0;margin:14px 0}
+.edField>span{display:block;font-size:13px;color:var(--text);margin-bottom:6px}
+.edField :is(input,select,textarea),.edBookRow input,.bundleLine input,.invoiceLine input{width:100%;padding:8px 10px;font-size:14px}.edField textarea{resize:vertical}
+.edField input[type=range]{flex:1;padding:0}#edWeightN{font-size:13px;color:var(--gray);font-weight:500}
+.edPalette{display:flex;align-items:center;gap:11px;padding:5px 3px}
+.edPalette button{width:22px;height:22px;border-radius:50%;background:var(--sw);border:1px solid #8194b547}
+.edPalette button.on{outline:2px solid #386de8;outline-offset:2.5px}
+.edList{border-top:1px solid var(--line);margin-top:20px;padding-top:16px}
+.edList>.between{margin-bottom:10px;font-size:13px}
+.edList button{width:100%;padding:8px 11px;text-align:left;border-radius:7px;font-size:13px;margin-bottom:3px;color:var(--text)}
+.edList button:hover{background:var(--soft)}
+.edList .ic{flex:none}
+.edBookRow{padding:12px 0 6px;border-bottom:1px solid var(--line)}
+.edBookRow input{padding:5px 7px}.edBookRow input[type=number]{width:57px;flex:none}
+.edBookRow .ibl{width:27px;height:27px}.edBookRow .between{gap:0;margin-top:5px}
+#padBox{position:relative;display:flex;outline:1px dashed #b4c0d9;border-radius:8px;background:repeating-linear-gradient(0deg,#f9fbfe 0 27px,#eaf0f9 27px 28px)}
+#inkPad{width:100%;aspect-ratio:2;touch-action:none;cursor:crosshair}
+#padBox span{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;color:#7b8eae;font-size:14px}
+#padBox+.between{margin:8px 0;color:#566a8e;font-size:13px}
+#inspector .btn.full{margin-top:9px}
+.paperArea{display:grid;grid-template-columns:46% 54%;flex:1;min-height:0}
+#paperForm{padding:22px clamp(18px,2.2vw,44px);border:0}
+#paperForm h2{font-size:17px}
+.paperPair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.paperPair .edField{margin:7px 0}
+#paperForm>.between{margin:22px 0 12px}
+.invoiceLine{display:grid;grid-template-columns:1.75fr .76fr 1fr .8fr 27px;gap:7px;align-items:center;margin:8px 0}
+.invoiceLine input{padding:7px}
+.invoiceLine.heads{font-size:12px;color:var(--gray)}
+.bundleLine{margin:10px 0;gap:5px}.bundleLine>b{width:22px;color:var(--gray)}
+.bundleLine small{display:block;color:var(--gray);margin-left:5px}
+.printPreview{display:flex;flex-direction:column;min-height:0;background:var(--mist);padding:14px 24px 8px}
+.printPreview>.between{padding-bottom:12px}
+#paperTotal{color:var(--blue2);font-weight:600}
+#printPage{flex:1;display:flex;min-height:0;overflow:auto}
+#printPage img{max-width:100%;height:100%;max-height:100%;object-fit:contain;margin:auto;filter:drop-shadow(0 3px 6px #2035611f)}
+#paperFlip{justify-content:center;min-height:40px;font-size:13px}
+@media(max-width:1130px){
+ #editTools .btn{flex-direction:column;font-size:12px;gap:3px;padding:5px 10px;min-width:55px}
+ #editTools{padding:4px}
+ .edArea{grid-template-columns:106px minmax(0,1fr) 252px}
+ #inspector{padding:14px}.edFoot{gap:4px}.deskhead{padding:8px 10px}
+ #thumbs{padding:10px 2px}
+}
+@media(max-width:880px){
+ #edPages{display:none}.edArea{grid-template-columns:minmax(0,1fr) 246px}
+ .paperArea{grid-template-columns:53% 47%}.printPreview{padding:15px}
+ #deskActions{gap:2px}#deskActions .btn{padding:6px 8px}.edFoot .ibl{width:26px}
+ #paperForm{padding:15px}.invoiceLine{gap:4px}.invoiceLine input{padding:5px;font-size:12px}
+}
+@media(max-width:690px){
+ #inspector{padding:10px}.edArea{grid-template-columns:minmax(0,1fr) 205px}
+ .edStart{grid-template-columns:1fr}.edPalette{gap:6px}.edFoot{gap:0}
+ .edFoot input{width:40px}.deskhead .lineTxt,.deskhead>.flex:first-child i,.deskhead #deskActions [data-v=help]{display:none}
+ .paperArea{display:flex;flex-direction:column;overflow:auto}
+ #paperForm,.printPreview{flex:none}.printPreview{height:90vh}
+}
