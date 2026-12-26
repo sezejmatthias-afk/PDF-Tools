@@ -1,0 +1,17 @@
+PDF工具 4.1.0 · Windows x64
+
+安装程序仅为当前 Windows 用户安装，包含独立的 Python 运行环境。
+无需预装 Python。安装时无需联网，不会更改系统打印服务或设置开机启动。
+
+本项目原创源码采用 MIT 许可证。
+含 PyMuPDF 的完整应用按 GNU AGPL 第 3 版分发。
+各第三方组件保留自己的版权声明与许可。本软件不附带任何担保。
+
+源码和构建脚本
+https://github.com/sezejmatthias-afk/PDF-Tools/tree/v4.1.0
+
+完整许可文本随程序安装，可打开程序目录中的 LICENSE、THIRD-PARTY.md 和 packaging 文件夹查看。
+
+安装包不包含 OCR、语音转写等模型。需要截图或文件识别时，可从「本地处理」导入模型，也可自行配置 Umi-OCR。Office 转换等功能按需使用本机软件。
+
+程序数据默认保存在 %LOCALAPPDATA%\PDF-Tools，卸载后保留个人资料与输出文件。

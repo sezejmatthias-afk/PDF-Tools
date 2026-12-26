@@ -8,9 +8,10 @@ if not (base/'程序/cli.py').is_file():
  if not home or not Path(home).is_absolute():
   raise SystemExit('请将 PDFTOOLS_HOME 设为 PDF工具 项目的绝对路径。')
  base=Path(home).resolve()
-python=base/'.venv/Scripts/python.exe'
+python=base/'runtime/python.exe'
+if not python.is_file():python=base/'.venv/Scripts/python.exe'
 if not (base/'程序/cli.py').is_file() or not python.is_file():
- raise SystemExit('请检查 PDFTOOLS_HOME 并先在项目目录运行 setup.cmd。')
+ raise SystemExit('请检查 PDFTOOLS_HOME ，确认指向安装版的 app 目录或已运行 setup.cmd 的源码目录。')
 args=sys.argv[1:]
 if args[:1]==['desktop']:
  args=args[1:]

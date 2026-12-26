@@ -1,6 +1,6 @@
 const dButton=(v,t,ic='',cls='')=>btn('desk4',v,t,ic,cls)
 let dOut='',recentDeskFile='',ink4=null
-const dFolder=()=>`<div class="d4Path"><div class="between"><b>保存位置</b>${dButton('out','更改','folder-open','min')}</div><div class="pathText" id="d4Out">${e(dOut||'PDF工具目录下的「PDF工具结果」文件夹')}</div></div>`
+const dFolder=()=>`<div class="d4Path"><div class="between"><b>保存位置</b>${dButton('out','更改','folder-open','min')}</div><div class="pathText" id="d4Out">${e(dOut||(root+'\\PDF工具结果'))}</div></div>`
 function startDesk4(id){
  dOut=opts.out||''
  if(id==='calc')return showCalc4()

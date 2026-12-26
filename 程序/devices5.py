@@ -73,7 +73,7 @@ def wia(action,d):
   if not (setprop(6147,dpi) and setprop(6148,dpi)):notes.append('分辨率采用设备默认值')
   try:imfile=item.Transfer('{B96B3CAF-0728-11D3-9D7B-0000F81EF32E}')
   except Exception:raise ValueError('设备没有返回扫描图像，请检查是否放入纸张，或换用较低的分辨率。')
-  target=safe_local(d.get('out') or ROOT/'PDF工具结果');target.mkdir(parents=True,exist_ok=True)
+  target=safe_local(d.get('out') or PROFILE/'PDF工具结果');target.mkdir(parents=True,exist_ok=True)
   with tempfile.TemporaryDirectory(dir=target,prefix='.scan-') as td:
    tmp=Path(td)/'page.png';imfile.SaveFile(str(tmp))
    with Image.open(tmp) as im:

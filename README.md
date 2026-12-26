@@ -8,7 +8,18 @@ Windows 中文桌面工具箱，集成 PDF 编辑与转换、截图识别、批�
 
 ![PDF工具工作台，支持拖放、搜索、截图识别和常用工具](教程配图/start.png)
 
-## 在 Windows 上运行
+## Windows 独立安装包
+
+[**下载 PDF工具 4.1.0 安装包 · Windows x64**](https://github.com/sezejmatthias-afk/PDF-Tools/releases/download/v4.1.0/PDF-Tools-4.1.0-Setup-x64.exe) · [发行说明与 SHA-256](https://github.com/sezejmatthias-afk/PDF-Tools/releases/tag/v4.1.0)
+
+1. 下载并双击安装包，按向导为当前用户安装。从 Windows 开始菜单打开「PDF工具 4.1」。运行环境已内置，安装过程可离线完成。安装包未作代码签名。
+2. PDF 合并、拆分、编辑等功能无需模型。需要文字识别时，点工作台右上角「本地处理 → 复制下载地址」，在浏览器下载 [RapidOCR 1.4.4 的 .whl 文件](https://pypi.org/project/rapidocr-onnxruntime/1.4.4/#files)，点击「导入模型」。程序只提取三份经 SHA-256 核对的模型。也可自行配置 Umi-OCR。
+3. 「偏好设置 → 资料目录」打开 `%LOCALAPPDATA%\PDF-Tools`，安装版的 `组件` 和 `用户数据` 均存放在这里。外部 Office、PDF24、语音模型等按需准备。语音转写时如未另配静音检测模型，请取消「过滤静音片段」。
+4. 更新前关闭应用并等待任务结束，重新运行安装包即可。卸载请使用 Windows「设置 → 应用」，个人资料、手动添加的组件和导出文件会保留。
+
+安装版的程序目录默认为 `%LOCALAPPDATA%\Programs\PDF-Tools\app`。在该目录中可用 `.\runtime\python.exe` 代替下文中的 `.\.venv\Scripts\python.exe` 调用命令行和 Skill。单独使用 Skill 时将 `PDFTOOLS_HOME` 指向该程序目录。
+
+## 从源码运行
 
 1. 准备 64 位 Windows 10 或 11、[Python 3.12 x64](https://www.python.org/downloads/windows/) 和 Windows 的 .NET Framework 4.x。安装 Python 时保留 `py` 启动器，或将 Python 加入 PATH。
 2. [下载源码 ZIP](https://github.com/sezejmatthias-afk/PDF-Tools/archive/refs/heads/main.zip) 并完整解压到自己有写入权限的目录。也可以用 Git 克隆仓库。
@@ -63,3 +74,7 @@ Windows 中文桌面工具箱，集成 PDF 编辑与转换、截图识别、批�
 - 应用在本机处理文件。任务记录、偏好、草稿、粘贴的图片和校对索引可能包含文件路径或内容，默认位于 `用户数据/`。可以通过环境变量 `PDFTOOLS_DATA` 指定其他本机目录。
 - 分享工程前检查输入文件、处理结果、截图、缓存和密钥。请勿把个人文档放入源码或教程配图目录。涉及敏感材料时，向外部 AI 服务提供的内容取决于你在该服务中的操作。
 - 桌面界面使用 Qt for Python 和 [Lucide 图标](程序/Lucide-LICENSE.txt)。涉及的第三方软件及模型分别适用各自的许可。应用与所列第三方产品没有官方隶属关系。
+
+## 授权与构建
+
+原创源码与文档按 [MIT](LICENSE) 授权。包含 PyMuPDF 的完整应用按 [AGPL-3.0](packaging/AGPL-3.0.txt) 分发。第三方依赖保留各自的授权，详见[第三方声明](THIRD-PARTY.md)和[安装包构建说明](packaging/README.md)。

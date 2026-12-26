@@ -56,7 +56,7 @@ class Bridge(QObject):
   return QFileDialog.getOpenFileNames(self.win,'选择本机文件','',filt)[0]
  def initial(self):
   args=self.args;self.args=[];self.ready=True
-  result=dict(jobs=listing(),prefs=readjson(PREFS,{}),comp=components(),root=str(ROOT))
+  result=dict(jobs=listing(),prefs=readjson(PREFS,{}),comp=components(),root=str(PROFILE))
   if result['prefs'].get('captureKey') and not self.win.setCaptureKey(result['prefs']['captureKey']):result['keyConflict']=True
   if args[:1]==['--task'] and len(args)==2:result['key']=args[1]
   elif args[:1]==['--review'] and len(args)==2:result['review']=args[1]
@@ -182,6 +182,17 @@ class Bridge(QObject):
    if link.exists():raise ValueError('桌面已有同名快捷方式，保留原有快捷方式。')
    sc=shell.CreateShortcut(str(link));sc.TargetPath=str(ROOT/'PDF工具.exe');sc.WorkingDirectory=str(ROOT);sc.IconLocation=str(ROOT/'PDF工具.exe')+',0';sc.Save()
    return str(link)
+  if act=='ocrModelImport':
+   from local_models import import_weights
+   f=QFileDialog.getOpenFileName(self.win,'导入 RapidOCR 1.4.4 离线模型','','RapidOCR 1.4.4 (*.whl)')[0]
+   if not f:return False
+   try:import_weights(safe_local(f))
+   except Exception as error:raise ValueError('模型导入失败，请选择原始 rapidocr_onnxruntime-1.4.4-py3-none-any.whl 文件。') from error
+   return components()
+  if act=='profileDir':
+   PROFILE.mkdir(exist_ok=True,parents=True)
+   os.startfile(str(PROFILE))
+   return True
   if act in ('manual','skilldir','imports'):
    target={'manual':ROOT/'使用说明.html','skilldir':ROOT/'Codex Skill'/'pdf-tools','imports':DATA/'imports'}[act]
    if act=='imports':target.mkdir(exist_ok=True,parents=True)

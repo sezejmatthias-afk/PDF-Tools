@@ -98,7 +98,9 @@ async function action(a,v,el){
  case 'skill':skill();break
  case 'copySkill':await ask('copy',{text:$('#exampleText').textContent});el.textContent='已复制';break
  case 'native':dismiss();await ask('native',{id:v});break
- case 'manual':case 'skilldir':case 'imports':await ask(a);break;
+ case 'modelURL':await ask('copy',{text:'https://files.pythonhosted.org/packages/ba/12/1e5497183bdbe782dbb91bad1d0d2297dba4d2831b2652657f7517bfc6df/rapidocr_onnxruntime-1.4.4-py3-none-any.whl'});note('已复制 PyPI 下载地址，请在浏览器打开。');break
+ case 'ocrModelImport':{const update=await ask(a);if(update){comp=update;dismiss();components();note('已导入离线模型，可以开始识别。')}break}
+ case 'profileDir':case 'manual':case 'skilldir':case 'imports':await ask(a);break;
  case 'search':search();break;
  case 'watchToggle':{
  if(v==='stop')watched=await ask('watch',{id:'stop'})

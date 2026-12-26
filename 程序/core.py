@@ -8,7 +8,7 @@ try:
  pillow_heif.register_heif_opener()
 except ImportError:pass
 
-BIN=ROOT/'组件'
+BIN=PROFILE/'组件'
 FONT=Path(os.environ.get('WINDIR',r'C:\Windows'))/'Fonts'/'msyh.ttc'
 UMI=BIN/'Umi-OCR'/'UmiOCR-data'/'plugins'/'win7_x64_RapidOCR-json'/'RapidOCR-json.exe'
 GS=BIN/'gs'/'bin'/'gswin64c.exe'
@@ -191,7 +191,7 @@ def preflight(id,files,opt=None,out='',title=''):
  for f in paths:
   if not f.is_file():raise ValueError('文件不存在或已移动：'+f.name)
   stat=f.stat();infos.append([stat.st_size,stat.st_mtime_ns])
- base=safe_local(out) if out else (paths[0].parent if paths and not paths[0].is_relative_to(DATA) else ROOT)/'PDF工具结果'
+ base=safe_local(out) if out else (paths[0].parent if paths and not paths[0].is_relative_to(DATA) else PROFILE)/'PDF工具结果'
  if base.exists() and not base.is_dir():raise ValueError('输出位置必须是文件夹。')
  probe=base
  while not probe.exists() and probe.parent!=probe:probe=probe.parent

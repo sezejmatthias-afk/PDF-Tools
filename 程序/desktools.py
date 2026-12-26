@@ -71,7 +71,7 @@ class DeskTools(QObject):
    return True
   raise ValueError('未知桌面操作。')
  def dest(self,d,name,ext):
-  folder=safe_local(d['out']) if d.get('out') else ROOT/'PDF工具结果'
+  folder=safe_local(d['out']) if d.get('out') else PROFILE/'PDF工具结果'
   folder.mkdir(exist_ok=True,parents=True)
   self.output=unique(folder/(name+datetime.datetime.now().strftime('_%Y%m%d_%H%M%S')+'_'+uuid.uuid4().hex[:4]+'.'+ext))
  def restore(self,**kw):

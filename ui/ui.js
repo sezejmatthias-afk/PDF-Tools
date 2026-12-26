@@ -68,7 +68,7 @@ function settings(){
  <label class="flex tick"><input id="histCheck" type="checkbox" ${opts.history?'checked':''}>工作台显示最近任务</label>
  <label class="param"><span>跨应用截图识别</span><select id="captureKey">${[['','关闭'],['J','Ctrl + Alt + J'],['I','Ctrl + Alt + I'],['O','Ctrl + Alt + Shift + O']].map(([k,v])=>`<option value="${k}" ${opts.captureKey===k?'selected':''}>${v}</option>`).join('')}</select></label><p class="small">仅 PDF工具运行时生效。窗口内可直接按 Ctrl + Shift + S。</p>
  <div style="margin-top:14px">${btn('shortcut','','创建桌面快捷方式','monitor','min')}</div>
- <div class="quiet">任务记录只保存在本机，包含文件路径和普通参数。密码不会写入记录。快速截图和 OCR 粘贴图片临时保留。普通文件入口粘贴的图片保存在用户数据目录，批量校对索引随任务记录清理。</div><div class="between wrap">${jump('imports','','查看粘贴图片','folder-open')}${jump('clearAsk','','清理任务记录','trash-2')}</div>`,'medium',btn('close','','取消')+btn('savePrefs','','保存设置','check','primary'))
+ <div class="quiet">任务记录只保存在本机，包含文件路径和普通参数。密码不会写入记录。快速截图和 OCR 粘贴图片临时保留。普通文件入口粘贴的图片保存在用户数据目录，批量校对索引随任务记录清理。</div><div class="between wrap">${jump('profileDir','','资料目录','folder-open')}${jump('imports','','查看粘贴图片','folder-open')}${jump('clearAsk','','清理任务记录','trash-2')}</div>`,'medium',btn('close','','取消')+btn('savePrefs','','保存设置','check','primary'))
 }
 function skill(){
  const s='请用 $pdf-tools 先列出我指定的文件，按文件名自然排序，预览合并顺序和输出位置，保留原件。'

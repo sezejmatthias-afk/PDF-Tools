@@ -117,7 +117,7 @@ def export_data(d,shots=None):
  for spec in batch:
   if spec.get('shot'):
    sample=shots[spec['shot']]
-   name=sample['name'];base=ROOT/'PDF工具结果';source={'pages':[{**p,'rows':[dict(t) for t in p['rows']]} for p in sample.get('pages',[])]}
+   name=sample['name'];base=PROFILE/'PDF工具结果';source={'pages':[{**p,'rows':[dict(t) for t in p['rows']]} for p in sample.get('pages',[])]}
    def frame(page):
     im=Image.open(io.BytesIO(sample['png']));im.load()
     return im,(max(10,im.width*.5),max(10,im.height*.5))

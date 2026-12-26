@@ -4,7 +4,8 @@ from connector24 import installation,handoff
 PREFS=DATA/'preferences.json'
 def components():
  pdf=installation()
- return dict(umi=UMI.is_file(),pdf24=bool(P24),p24=pdf,gs=GS.is_file(),ff=bool(FF),small=bool(whispermodel()),large=bool(whispermodel(True)),skill=(ROOT/'Codex Skill'/'pdf-tools'/'SKILL.md').is_file(),tutorial=(APP/'guide.json').exists(),build='4.1',sevenzip=SEVENZIP.is_file(),sources={b:sum(a['brand']==b for t in S.values() for a in t.get('aliases',[])) for b in ('CleverPDF','万彩办公大师')})
+ from local_models import options
+ return dict(rapid=options() is not None,installed=INSTALLED,profileDir=str(PROFILE),umi=UMI.is_file(),pdf24=bool(P24),p24=pdf,gs=GS.is_file(),ff=bool(FF),small=bool(whispermodel()),large=bool(whispermodel(True)),skill=(ROOT/'Codex Skill'/'pdf-tools'/'SKILL.md').is_file(),tutorial=(APP/'guide.json').exists(),build='4.1',sevenzip=SEVENZIP.is_file(),sources={b:sum(a['brand']==b for t in S.values() for a in t.get('aliases',[])) for b in ('CleverPDF','万彩办公大师')})
 def make(req,source='桌面'):
  if not isinstance(req,dict) or not isinstance(req.get('files',[]),list):raise ValueError('请用 files 数组指定输入文件。')
  title=req.get('title','')

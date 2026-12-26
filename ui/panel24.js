@@ -25,11 +25,12 @@ function selectedFields(f){
 }
 function components(){
  const p=comp.p24||{}
- let fields=[['umi','Umi-OCR · 中英文识别'],['gs','Ghostscript · PDF/A 导出'],['ff','FFmpeg · 音频与视频'],['small','Whisper · 轻量语音模型'],['large','Whisper · 精细语音模型'],['skill','Codex Skill 文件']]
+ let fields=[['rapid','RapidOCR · 离线文字识别'],['umi','Umi-OCR · 中英文识别'],['gs','Ghostscript · PDF/A 导出'],['ff','FFmpeg · 音频与视频'],['small','Whisper · 轻量语音模型'],['large','Whisper · 精细语音模型'],['skill','Codex Skill 文件']]
  popup('本地处理',`<div class="hub24"><div class="between"><h2>PDF24 Creator ${e(p.version||'')}</h2><span class="state ${p.ready?'done':''}">${p.ready?'已连接':'未检测到'}</span></div>
  <p>${p.ready?['PDF24 打印机'+(p.printer?'就绪':'未检测到'),'veraPDF '+(p.validator?'就绪':'不可用'),'离线 OCR '+(p.ocr?'就绪':'不可用')].join('　·　'):'请检查本机是否已安装完整版 PDF24 Creator。'}</p>
  ${p.ready?`<div class="flex wrap">${[['box','工具箱'],['creator','Creator'],['reader','阅读器'],['settings','设置'],['home','全部应用']].map(([k,v])=>btn('pdfapp',k,v,'external-link','min')).join('')}</div>`:''}</div>
  <p class="small">编辑、签名、表单、裁剪、书签和账单均可在当前窗口完成。原生窗口在各工具的“更多选项”里。</p>
+ ${!comp.rapid?`<div class="hub24"><b>添加中文 OCR 模型</b><p class="small">如需本机识别，复制下载地址，在浏览器下载 1.4.4 的 .whl 文件并直接导入。程序只读取三份已校验的模型。已配置 Umi-OCR 时可跳过。</p><div class="flex wrap">${btn('modelURL','','复制下载地址','copy','min')}${btn('ocrModelImport','','导入模型','folder-open','min')}</div></div>`:''}
  ${fields.map(([id,n])=>`<div class="compRow between"><b>${n}</b><span class="state ${comp[id]?'done':''}">${comp[id]?'已找到':'未检测到'}</span></div>`).join('')}<p class="small">Office 转换使用本机 Office。重新启动软件可以刷新组件状态。</p>`,'medium',btn('guide24','','接入教程','book-open')+btn('tool','ocr','文字识别与校对','scan-text')+btn('close','','完成','','primary'))
 }
 function printer24(){

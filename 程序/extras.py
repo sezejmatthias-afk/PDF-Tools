@@ -15,6 +15,10 @@ def transcribe(c):
  if path is None:raise ValueError('未找到本地 Whisper 模型，请在设置中查看组件状态。')
  c.check('加载本机语音模型')
  from faster_whisper import WhisperModel
+ if c.o['vad']:
+  from faster_whisper.utils import get_assets_path
+  if not (Path(get_assets_path())/'silero_vad_v6.onnx').is_file():
+   raise ValueError('此安装未附带语音活动检测模型，请取消「过滤静音片段」后再试。')
  if path not in _whisper:_whisper[path]=WhisperModel(str(path),device='cpu',compute_type='int8',cpu_threads=4,local_files_only=True)
  from media import ff
  audio=c.dir/'sound.wav'

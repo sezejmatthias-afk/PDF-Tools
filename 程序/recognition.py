@@ -42,7 +42,11 @@ def scan(im,c):
  elif engine=='Umi-OCR':raise ValueError('缺少 Umi-OCR 文件。')
  if not _rapid:
   from rapidocr_onnxruntime import RapidOCR
-  _rapid=RapidOCR(intra_op_num_threads=3,inter_op_num_threads=1)
+  from local_models import options
+  models=options()
+  if models is None:
+   raise ValueError('未配置 OCR 模型。请在工作台右上角「本地处理」中导入 RapidOCR 1.4.4 的 .whl 文件，或配置 Umi-OCR。')
+  _rapid=RapidOCR(intra_op_num_threads=3,inter_op_num_threads=1,**models)
  c.u['engine']='内置 RapidOCR'
  return _rapid(np.asarray(im)[:,:,::-1].copy())[0] or []
 def straighten(im,c=None):

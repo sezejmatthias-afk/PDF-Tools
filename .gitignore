@@ -3,6 +3,14 @@
 !/.gitignore
 !/.gitattributes
 !/README.md
+!/LICENSE
+!/THIRD-PARTY.md
+!/packaging/
+/packaging/*
+!/packaging/*.py
+!/packaging/*.nsi
+!/packaging/*.txt
+!/packaging/*.md
 !/setup.cmd
 !/build.py
 !/requirements.txt

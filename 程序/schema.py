@@ -3,8 +3,10 @@ import json,re,os,sys
 from pathlib import Path
 APP=Path(__file__).resolve().parent
 ROOT=APP.parent
-sys.path.insert(0,str(ROOT/'组件'/'python'))
-DATA=Path(os.environ.get('PDFTOOLS_DATA') or ROOT/'用户数据').resolve()
+INSTALLED=(ROOT/'runtime/python.exe').is_file()
+PROFILE=(Path(os.environ.get('LOCALAPPDATA') or Path.home()/'AppData/Local')/'PDF-Tools' if INSTALLED else ROOT)
+if not INSTALLED:sys.path.insert(0,str(ROOT/'组件'/'python'))
+DATA=Path(os.environ.get('PDFTOOLS_DATA') or PROFILE/'用户数据').resolve()
 CAT=json.loads((APP/'catalog.json').read_text(encoding='utf-8'))
 CATS=CAT['cats']
 ALL=CAT['tools']
